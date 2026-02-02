@@ -14,45 +14,45 @@ public class Ruleta_Logica_Exc {
 	private final int MULTIPLICADOR_PAR_IMPAR = 2;
 	private final int MULTIPLICADOR_DOCENA = 3;
 	
-	int bolita;
-	int saldo;
+	private int bolita;
+	public int saldo;
 
 	public void setSaldo(int saldo) {
 		if (saldo <= 0) {
-            throw new IllegalArgumentException("El saldo inicial debe ser mayor a 0.");
+            throw new IllegalArgumentException("Error: El saldo inicial debe ser mayor a 0.");
         }
 	}
 	
 	public void setApuesta(int apuesta, int saldo) {
 	    if (apuesta <= 0) {
-	    	throw new IllegalArgumentException("La apuesta debe ser mayor a 0");
+	    	throw new IllegalArgumentException("Error: La apuesta debe ser mayor a 0");
 	    }
 	    if (apuesta > saldo) {
-	        throw new ArithmeticException("Saldo insuficiente para la apuesta"); 
+	        throw new IllegalArgumentException("Error: Saldo insuficiente para la apuesta"); 
 	    }
 	}
 	
 	public void setOpcion(int opcion) {
 	    if (opcion < 1 || opcion > 5) {
-	        throw new IllegalArgumentException("Opción de menú no válida (debe ser entre 1 y 5)");
+	        throw new IllegalArgumentException("Error: Opción de menú no válida (debe ser entre 1 y 5)");
 	    }
 	}
 	
 	public void setEleccion(int opcion, int eleccion) {
 	    if (opcion == 1 && (eleccion < 1 || eleccion > 3)) {
-	        throw new IllegalArgumentException("Opción no válida (Color)");
+	        throw new IllegalArgumentException("Error: Opción no válida (Color)");
 	    }
 	    if (opcion == 2 && (eleccion < 1 || eleccion > 3)) {
-	        throw new IllegalArgumentException("Opción no válida (Fila)");
+	        throw new IllegalArgumentException("Error: Opción no válida (Fila)");
 	    }
 	    if (opcion == 3 && (eleccion < 1 || eleccion > 2)) {
-	        throw new IllegalArgumentException("Opción no válida (Paridad)");
+	        throw new IllegalArgumentException("Error: Opción no válida (Paridad)");
 	    }
 	    if (opcion == 4 && (eleccion < 1 || eleccion > 36)) {
-	        throw new IllegalArgumentException("Opción no válida (Número)");
+	        throw new IllegalArgumentException("Error: Opción no válida (Número)");
 	    }
 	    if (opcion == 5 && (eleccion < 1 || eleccion > 3)) {
-	        throw new IllegalArgumentException("Opción no válida (Docena)");
+	        throw new IllegalArgumentException("Error: Opción no válida (Docena)");
 	    }
 	}
 

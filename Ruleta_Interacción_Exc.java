@@ -16,14 +16,13 @@ public class Ruleta_Interacción_Exc {
 			try {
 				System.out.print("Introduce tu saldo inicial: ");
 				saldo = sc.nextInt();
-
+                // Si ha habido un error al introducir "saldo" setSaldo lanza la excepción.
 				ruleta.setSaldo(saldo);
-
-				saldoValido = true;
-
-			} catch (IllegalArgumentException error) {
-				System.out.println("Error: " + error.getMessage());
-			} catch (Exception error) {
+				// Y los catch de despues los reciben y se reproduce el mensaje de dentro del metodo.
+				saldoValido = true; // Si no hay errores, los throw no se ejecutan y no salta todo el try, haciendo que la condición se cambie y pueda salir del bucle..
+			} catch (IllegalArgumentException error) { //Para indicar que el numero es incorrecto, ejemplo negativo.
+				System.out.println(error.getMessage()); //Se ejecuta el mensaje del throw.
+			} catch (Exception error) { // Por si el error es mas general, ej: has puesto una palabra.
 				System.out.println("Error: Introduce un número entero válido.");
 				sc.nextLine();
 			}
@@ -54,7 +53,7 @@ public class Ruleta_Interacción_Exc {
 					opcionValida = true;
 
 				} catch (IllegalArgumentException error) {
-					System.out.println("Error: " + error.getMessage());
+					System.out.println(error.getMessage());
 				} catch (Exception error) {
 					System.out.println("Error: Introduce un número entero válido.");
 					sc.nextLine();
@@ -104,7 +103,7 @@ public class Ruleta_Interacción_Exc {
 					eleccionValida = true;
 
 				} catch (IllegalArgumentException error) {
-					System.out.println("Error: " + error.getMessage());
+					System.out.println(error.getMessage());
 				} catch (Exception error) {
 					System.out.println("Error: Introduce un número entero válido.");
 					sc.nextLine();
@@ -123,10 +122,8 @@ public class Ruleta_Interacción_Exc {
 
 					apuestaValida = true;
 				} catch (IllegalArgumentException error) {
-					System.out.println("Error: " + error.getMessage());
-				} catch (ArithmeticException error) {
-					System.out.println("Error: " + error.getMessage());
-				} catch (Exception error) {
+			        System.out.println(error.getMessage());
+			    } catch (Exception error) {
 					System.out.println("Error: Entrada no válida o número demasiado grande.");
 					sc.nextLine();
 				}
